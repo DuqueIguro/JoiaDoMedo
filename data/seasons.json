@@ -1,0 +1,40 @@
+{
+  "temporadas": [
+    {
+      "ordem": 1,
+      "ato": "Ato I",
+      "titulo": "Prelúdio",
+      "status": "encerrada",
+      "sinopse": "O primeiro chamado da sombra. Onde tudo começou a se desenhar e os primeiros sussurros sobre a joia foram ouvidos.",
+      "corDestaque": "#4b1c8c",
+      "playlistUrl": null
+    },
+    {
+      "ordem": 2,
+      "ato": "Ato II",
+      "titulo": "Nébula do Saber",
+      "status": "encerrada",
+      "sinopse": "O conhecimento proibido se revela em meio à névoa. Os mistérios se aprofundam e o preço de saber demais começa a cobrar.",
+      "corDestaque": "#8c811c",
+      "playlistUrl": "https://youtube.com/playlist?list=PLxPwmQ02H-hTYQS-UIiTthpHkBpx1IZP_&si=K02GDZKr6l0eLz9O"
+    },
+    {
+      "ordem": 3,
+      "ato": "Ato III",
+      "titulo": "Arvoredo Espiral",
+      "status": "atual",
+      "sinopse": "Entre raízes que se torcem contra a razão, o grupo se embrenha no coração de uma floresta que não obedece ao tempo.",
+      "corDestaque": "#3b3b3b",
+      "playlistUrl": "https://youtube.com/playlist?list=PLxPwmQ02H-hTvJcJ0st19qG8yuHpAbhaZ&si=WhG1eGYiErcOtXgb"
+    },
+    {
+      "ordem": 4,
+      "ato": "Ato IV",
+      "titulo": "A Joia do Medo",
+      "status": "futura",
+      "sinopse": "O ato final se aproxima. A joia desperta, e com ela, o verdadeiro rosto do medo que a todos uniu.",
+      "corDestaque": "#e386cd",
+      "playlistUrl": null
+    }
+  ]
+}

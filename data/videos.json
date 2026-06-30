@@ -1,0 +1,28 @@
+{
+  "videos": [
+    {
+      "id": "video-01",
+      "titulo": "Arvoredo Espiral — Episódio 1",
+      "temporada": "Ato III",
+      "data": "2026-05-10",
+      "url": "https://www.youtube.com/@JoiaDoMedo",
+      "thumbnail": "../assets/thumb-placeholder.svg"
+    },
+    {
+      "id": "video-02",
+      "titulo": "Arvoredo Espiral — Episódio 2",
+      "temporada": "Ato III",
+      "data": "2026-05-24",
+      "url": "https://www.youtube.com/@JoiaDoMedo",
+      "thumbnail": "../assets/thumb-placeholder.svg"
+    },
+    {
+      "id": "video-03",
+      "titulo": "Arvoredo Espiral — Episódio 3",
+      "temporada": "Ato III",
+      "data": "2026-06-07",
+      "url": "https://www.youtube.com/@JoiaDoMedo",
+      "thumbnail": "../assets/thumb-placeholder.svg"
+    }
+  ]
+}

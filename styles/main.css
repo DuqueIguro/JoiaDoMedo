@@ -1,0 +1,411 @@
+/* ============================================================
+   JOIA DO MEDO — design tokens
+   Paleta: vazio (preto), sangue (vermelho), arcano (roxo),
+           crepúsculo (rosa), âmbar (dourado), véu (branco quebrado)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --vazio: #0b0710;
+  --vazio-2: #140d1c;
+  --sangue: #8c1c2b;
+  --sangue-vivo: #b8273a;
+  --arcano: #4b2364;
+  --crepusculo: #c23e7a;
+  --ambar: #d4a537;
+  --veu: #ede6e0;
+  --veu-fraco: rgba(237,230,224,0.62);
+
+  --fonte-display: 'Cinzel Decorative', serif;
+  --fonte-corpo: 'Cormorant Garamond', serif;
+  --fonte-util: 'Inter', sans-serif;
+
+  --max-largura: 1180px;
+  --espaco-xs: 0.5rem;
+  --espaco-sm: 1rem;
+  --espaco-md: 2rem;
+  --espaco-lg: 4rem;
+  --espaco-xl: 7rem;
+
+  --borda-suave: rgba(237,230,224,0.12);
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: var(--vazio);
+  color: var(--veu);
+  font-family: var(--fonte-corpo);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* textura ambiente: névoa sutil que acompanha o scroll */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(76,35,100,0.35), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 85% 30%, rgba(194,62,122,0.18), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(140,28,43,0.22), transparent 60%);
+}
+
+a{ color: inherit; text-decoration: none; }
+
+h1, h2, h3{
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.envoltorio{
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-largura);
+  margin: 0 auto;
+  padding: 0 var(--espaco-md);
+}
+
+.rotulo{
+  font-family: var(--fonte-util);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ambar);
+}
+
+.divisor{
+  width: 64px;
+  height: 2px;
+  margin: var(--espaco-sm) 0;
+  background: linear-gradient(90deg, var(--sangue-vivo), var(--crepusculo));
+  border: none;
+}
+
+/* ============ NAV ============ */
+.nav{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(11,7,16,0.72);
+  border-bottom: 1px solid var(--borda-suave);
+}
+.nav-interno{
+  max-width: var(--max-largura);
+  margin: 0 auto;
+  padding: 0.9rem var(--espaco-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-marca{
+  font-family: var(--fonte-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--veu);
+}
+.nav-marca span{ color: var(--crepusculo); }
+.nav-links{
+  display: flex;
+  gap: var(--espaco-md);
+  list-style: none;
+  margin: 0; padding: 0;
+  font-family: var(--fonte-util);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.nav-links a{
+  color: var(--veu-fraco);
+  transition: color .25s ease;
+  position: relative;
+}
+.nav-links a:hover, .nav-links a:focus-visible{ color: var(--ambar); }
+
+/* ============ HERO ============ */
+.hero{
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 5rem;
+}
+.hero-conteudo{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+.joia-svg{
+  width: clamp(140px, 22vw, 220px);
+  height: auto;
+  margin-bottom: var(--espaco-sm);
+  filter: drop-shadow(0 0 24px rgba(194,62,122,0.45));
+  animation: pulsar 4.5s ease-in-out infinite;
+}
+@keyframes pulsar{
+  0%, 100%{ filter: drop-shadow(0 0 18px rgba(194,62,122,0.35)); transform: scale(1); }
+  50%{ filter: drop-shadow(0 0 34px rgba(212,165,55,0.55)); transform: scale(1.035); }
+}
+.hero h1{
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  background: linear-gradient(135deg, var(--veu) 30%, var(--crepusculo) 65%, var(--ambar) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.05;
+}
+.hero-tagline{
+  font-family: var(--fonte-corpo);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--veu-fraco);
+  max-width: 38ch;
+}
+.hero-cta{
+  margin-top: var(--espaco-md);
+  display: flex;
+  gap: var(--espaco-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.botao{
+  font-family: var(--fonte-util);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.6rem;
+  border-radius: 2px;
+  border: 1px solid var(--borda-suave);
+  transition: all .25s ease;
+}
+.botao-primario{
+  background: linear-gradient(120deg, var(--sangue-vivo), var(--crepusculo));
+  color: var(--veu);
+  border: none;
+}
+.botao-primario:hover{ filter: brightness(1.15); transform: translateY(-2px); }
+.botao-secundario{ color: var(--veu); }
+.botao-secundario:hover{ border-color: var(--ambar); color: var(--ambar); }
+
+.hero-rolar{
+  position: absolute;
+  bottom: var(--espaco-md);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--fonte-util);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--veu-fraco);
+  opacity: 0.7;
+}
+
+/* ============ SEÇÕES ============ */
+.secao{
+  position: relative;
+  z-index: 1;
+  padding: var(--espaco-xl) 0;
+}
+.secao-cabecalho{
+  margin-bottom: var(--espaco-lg);
+  max-width: 60ch;
+}
+.secao-cabecalho h2{
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin-top: var(--espaco-xs);
+}
+.secao-cabecalho p{
+  color: var(--veu-fraco);
+  font-size: 1.2rem;
+  margin-top: var(--espaco-sm);
+}
+
+/* ============ SOBRE ============ */
+.sobre-texto{ max-width: 68ch; font-size: 1.25rem; color: var(--veu-fraco); }
+.sobre-texto strong{ color: var(--veu); font-weight: 600; }
+
+/* ============ REDES SOCIAIS ============ */
+.redes-grade{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--espaco-sm);
+}
+.rede-card{
+  display: block;
+  padding: var(--espaco-md);
+  border: 1px solid var(--borda-suave);
+  background: linear-gradient(160deg, var(--vazio-2), transparent);
+  border-radius: 4px;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.rede-card:hover, .rede-card:focus-visible{
+  transform: translateY(-4px);
+  border-color: var(--crepusculo);
+}
+.rede-card .rede-icone{
+  width: 32px; height: 32px;
+  margin-bottom: var(--espaco-sm);
+  color: var(--ambar);
+}
+.rede-card h3{ font-size: 1.25rem; color: var(--veu); }
+.rede-card .rede-usuario{
+  font-family: var(--fonte-util);
+  font-size: 0.85rem;
+  color: var(--crepusculo);
+  margin: 0.3rem 0 0.6rem;
+}
+.rede-card p{ color: var(--veu-fraco); font-size: 1.05rem; margin: 0; }
+
+/* ============ VÍDEOS ============ */
+.videos-grade{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espaco-md);
+}
+.video-card{ display: block; }
+.video-thumb{
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--vazio-2);
+  border: 1px solid var(--borda-suave);
+  margin-bottom: var(--espaco-xs);
+}
+.video-thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-thumb::after{
+  content: "▶";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  color: var(--veu);
+  background: rgba(11,7,16,0.35);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.video-card:hover .video-thumb::after{ opacity: 1; }
+.video-card h3{ font-size: 1.1rem; color: var(--veu); font-family: var(--fonte-corpo); font-weight: 600; }
+.video-meta{ font-family: var(--fonte-util); font-size: 0.78rem; color: var(--veu-fraco); letter-spacing: 0.04em; }
+
+/* ============ TEMPORADAS ============ */
+.temporadas-trilha{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+.temporadas-trilha::before{
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 0.6rem; bottom: 0.6rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--sangue-vivo), var(--arcano), var(--crepusculo), var(--ambar));
+  opacity: 0.5;
+}
+.temporada-card{
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: var(--espaco-md);
+  padding: var(--espaco-sm) 0;
+}
+.temporada-marca{
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--borda-suave);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fonte-display);
+  font-size: 0.95rem;
+  background: var(--vazio);
+  position: relative;
+  z-index: 1;
+}
+.temporada-card[data-status="atual"] .temporada-marca{
+  border-color: var(--crepusculo);
+  box-shadow: 0 0 18px rgba(194,62,122,0.5);
+}
+.temporada-corpo{
+  padding-bottom: var(--espaco-sm);
+  border-bottom: 1px solid var(--borda-suave);
+}
+.temporada-card:last-child .temporada-corpo{ border-bottom: none; }
+.temporada-status{
+  display: inline-block;
+  font-family: var(--fonte-util);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+.temporada-card[data-status="encerrada"] .temporada-status{ color: var(--veu-fraco); border: 1px solid var(--borda-suave); }
+.temporada-card[data-status="atual"] .temporada-status{ color: var(--vazio); background: var(--crepusculo); }
+.temporada-card[data-status="futura"] .temporada-status{ color: var(--ambar); border: 1px solid var(--ambar); }
+.temporada-corpo h3{ font-size: 1.5rem; }
+.temporada-corpo .rotulo{ display: block; margin-bottom: 0.2rem; }
+.temporada-corpo p{ color: var(--veu-fraco); margin-top: 0.5rem; max-width: 62ch; }
+.temporada-link{
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-family: var(--fonte-util);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  border-bottom: 1px solid transparent;
+}
+.temporada-link:hover{ border-color: var(--ambar); }
+
+/* ============ RODAPÉ ============ */
+.rodape{
+  border-top: 1px solid var(--borda-suave);
+  padding: var(--espaco-lg) 0 var(--espaco-md);
+  text-align: center;
+}
+.rodape p{
+  font-family: var(--fonte-util);
+  font-size: 0.8rem;
+  color: var(--veu-fraco);
+  letter-spacing: 0.04em;
+}
+
+/* ============ ESTADOS DE CARREGAMENTO / ERRO ============ */
+.estado-vazio{
+  font-family: var(--fonte-util);
+  font-size: 0.9rem;
+  color: var(--veu-fraco);
+  padding: var(--espaco-md) 0;
+}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width: 640px){
+  .nav-links{ display: none; }
+  .temporadas-trilha::before{ left: 23px; }
+  .temporada-marca{ width: 46px; height: 46px; font-size: 0.8rem; }
+  .temporada-card{ grid-template-columns: 46px 1fr; gap: var(--espaco-sm); }
+}
+
+/* ============ ACESSIBILIDADE ============ */
+:focus-visible{ outline: 2px solid var(--ambar); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+  html{ scroll-behavior: auto; }
+}

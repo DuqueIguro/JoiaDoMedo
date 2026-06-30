@@ -1,0 +1,28 @@
+{
+  "redesSociais": [
+    {
+      "id": "youtube",
+      "nome": "YouTube",
+      "usuario": "@JoiaDoMedo",
+      "url": "https://www.youtube.com/@JoiaDoMedo",
+      "descricao": "Episódios completos e cortes da campanha",
+      "icone": "youtube"
+    },
+    {
+      "id": "instagram",
+      "nome": "Instagram",
+      "usuario": "@joia_do_medo_rpg",
+      "url": "https://www.instagram.com/joia_do_medo_rpg/",
+      "descricao": "Bastidores, artes e novidades do grupo",
+      "icone": "instagram"
+    },
+    {
+      "id": "twitch",
+      "nome": "Twitch",
+      "usuario": "eidenfox",
+      "url": "https://www.twitch.tv/eidenfox",
+      "descricao": "Transmissões ao vivo das sessões",
+      "icone": "twitch"
+    }
+  ]
+}
